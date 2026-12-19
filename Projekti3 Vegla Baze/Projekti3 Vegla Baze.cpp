@@ -5,11 +5,9 @@
 #include <string>
 using namespace std;
 
-string emri[100], mbiemri[100];
-int id[100];
-double nota[100];
-
-int nrStudenteve = 0;
+string emri, mbiemri;
+int id;
+double nota;
 
 void addStudent() {
 
@@ -18,26 +16,24 @@ void addStudent() {
     cout << "Sa studente deshiron te regjistrosh? ";
     cin >> nr;
 
-    for (int i = 0; i < nr; i++) {
+    for (int i = 1; i <= nr; i++) {
 
-        cout << "\nStudenti " << i + 1 << endl;
+        cout << "\nStudenti " << i << endl;
 
         cout << "ID: ";
-        cin >> id[nrStudenteve];
+        cin >> id;
 
         cout << "Emri: ";
-        cin >> emri[nrStudenteve];
+        cin >> emri;
 
         cout << "Mbiemri: ";
-        cin >> mbiemri[nrStudenteve];
+        cin >> mbiemri;
 
         cout << "Nota: ";
-        cin >> nota[nrStudenteve];
+        cin >> nota;
 
-        nrStudenteve++;
+        cout << "\nStudenti u regjistrua!" << endl;
     }
-
-    cout << "\nStudentet u regjistruan me sukses!";
 }
 
 int main() {
