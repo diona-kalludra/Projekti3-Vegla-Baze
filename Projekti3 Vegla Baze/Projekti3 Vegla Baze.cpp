@@ -21,7 +21,22 @@ void addStudent() {
 
     cout << "Shkruaj tri notat: ";
     cin >> nota1 >> nota2 >> nota3;
+
 }
+
+void displayStudent() {
+    cout << "\n--- Te dhenat e studentit ---" << endl;
+    cout << "ID: " << id << endl;
+    cout << "Emri: " << emri << endl;
+    cout << "Mbiemri: " << mbiemri << endl;
+    cout << "Nota 1: " << nota1 << endl;
+    cout << "Nota 2: " << nota2 << endl;
+    cout << "Nota 3: " << nota3 << endl;
+}
+
+        
+    
+    
 int main()
 {
 	addStudent();
