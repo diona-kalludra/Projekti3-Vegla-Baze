@@ -8,7 +8,7 @@ using namespace std;
 string emri, mbiemri;
 int id; 
 double nota;
-
+ 
 void addStudent() {
 
     int nr;
