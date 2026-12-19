@@ -5,27 +5,45 @@
 #include <string>
 using namespace std;
 
-string emri, mbiemri;
-int id;
-double nota1, nota2, nota3;
+string emri[100], mbiemri[100];
+int id[100];
+double nota[100];
+
+int nrStudenteve = 0;
 
 void addStudent() {
-    cout << "Shkruaj ID: ";
-    cin >> id;
 
-    cout << "Shkruaj emrin: ";
-    cin >> emri;
+    int nr;
 
-    cout << "Shkruaj mbiemrin: ";
-    cin >> mbiemri;
+    cout << "Sa studente deshiron te regjistrosh? ";
+    cin >> nr;
 
-    cout << "Shkruaj tri notat: ";
-    cin >> nota1 >> nota2 >> nota3;
+    for (int i = 0; i < nr; i++) {
+
+        cout << "\nStudenti " << i + 1 << endl;
+
+        cout << "ID: ";
+        cin >> id[nrStudenteve];
+
+        cout << "Emri: ";
+        cin >> emri[nrStudenteve];
+
+        cout << "Mbiemri: ";
+        cin >> mbiemri[nrStudenteve];
+
+        cout << "Nota: ";
+        cin >> nota[nrStudenteve];
+
+        nrStudenteve++;
+    }
+
+    cout << "\nStudentet u regjistruan me sukses!";
 }
-int main()
-{
-	addStudent();
-	return 0;
+
+int main() {
+    addStudent();
+
+    return 0;
 }
  
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
