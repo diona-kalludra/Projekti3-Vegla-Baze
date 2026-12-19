@@ -2,18 +2,32 @@
 //
 
 #include <iostream>
+#include <string>
 using namespace std;
-struct Student {
-    int id;
-    string emri;
-    string mbiemri;
-    double nota;
-};
+
+string emri, mbiemri;
+int id;
+double nota1, nota2, nota3;
+
+void addStudent() {
+    cout << "Shkruaj ID: ";
+    cin >> id;
+
+    cout << "Shkruaj emrin: ";
+    cin >> emri;
+
+    cout << "Shkruaj mbiemrin: ";
+    cin >> mbiemri;
+
+    cout << "Shkruaj tri notat: ";
+    cin >> nota1 >> nota2 >> nota3;
+}
 int main()
 {
-    return 0;
+	addStudent();
+	return 0;
 }
-
+ 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
 // Debug program: F5 or Debug > Start Debugging menu
 
