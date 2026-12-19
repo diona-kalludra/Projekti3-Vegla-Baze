@@ -6,7 +6,7 @@
 using namespace std;
 
 string emri, mbiemri;
-int id;
+int id; 
 double nota;
 
 void addStudent() {
