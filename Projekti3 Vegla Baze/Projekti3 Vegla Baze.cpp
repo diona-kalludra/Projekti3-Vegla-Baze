@@ -1,55 +1,102 @@
-// Projekti3 Vegla Baze.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
-#include <string>
+#include "Student.h"
 using namespace std;
 
-string emri, mbiemri;
-int id;
-double nota1, nota2, nota3;
+const int MAX_STUDENTE = 100;
 
-void addStudent() {
+int SearchStudent(Student student[], int nrStudenteve);
+double CalculateAverage(Student student[], int nrStudenteve);
+
+void addStudent(Student student[], int& nrStudenteve) {
+
+    if (nrStudenteve >= MAX_STUDENTE) {
+        cout << "Nuk mund te shtohen me shume studente!" << endl;
+        return;
+    }
+
     cout << "Shkruaj ID: ";
-    cin >> id;
+    cin >> student[nrStudenteve].id;
 
     cout << "Shkruaj emrin: ";
-    cin >> emri;
+    cin >> student[nrStudenteve].emri;
 
     cout << "Shkruaj mbiemrin: ";
-    cin >> mbiemri;
+    cin >> student[nrStudenteve].mbiemri;
 
     cout << "Shkruaj tri notat: ";
-    cin >> nota1 >> nota2 >> nota3;
+    cin >> student[nrStudenteve].nota1
+        >> student[nrStudenteve].nota2
+        >> student[nrStudenteve].nota3;
 
+    nrStudenteve++;
+
+    cout << "Studenti u shtua me sukses!" << endl;
 }
 
-void displayStudent() {
-    cout << "\n--- Te dhenat e studentit ---" << endl;
-    cout << "ID: " << id << endl;
-    cout << "Emri: " << emri << endl;
-    cout << "Mbiemri: " << mbiemri << endl;
-    cout << "Nota 1: " << nota1 << endl;
-    cout << "Nota 2: " << nota2 << endl;
-    cout << "Nota 3: " << nota3 << endl;
+void displayStudent(Student student[], int nrStudenteve) {
+
+    if (nrStudenteve == 0) {
+        cout << "Nuk ka studente te regjistruar!" << endl;
+        return;
+    }
+
+    for (int i = 0; i < nrStudenteve; i++) {
+
+        cout << "\n--- Te dhenat e studentit ---" << endl;
+        cout << "ID: " << student[i].id << endl;
+        cout << "Emri: " << student[i].emri << endl;
+        cout << "Mbiemri: " << student[i].mbiemri << endl;
+        cout << "Nota 1: " << student[i].nota1 << endl;
+        cout << "Nota 2: " << student[i].nota2 << endl;
+        cout << "Nota 3: " << student[i].nota3 << endl;
+    }
 }
 
-        
-    
-    
-int main()
-{
-	addStudent();
-	return 0;
-}
- 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+int main() {
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+    Student student[MAX_STUDENTE];
+    int nrStudenteve = 0;
+    int zgjedhja;
+
+    do {
+
+        cout << "\n===== MENAXHIMI I STUDENTEVE =====" << endl;
+        cout << "1. Shto student" << endl;
+        cout << "2. Shfaq studentet" << endl;
+        cout << "3. Kerko studentin" << endl;
+        cout << "4. Llogarit mesataren" << endl;
+        cout << "0. Dil nga programi" << endl;
+
+        cout << "\nZgjedhni opsionin: ";
+        cin >> zgjedhja;
+
+        switch (zgjedhja) {
+
+        case 1:
+            addStudent(student, nrStudenteve);
+            break;
+
+        case 2:
+            displayStudent(student, nrStudenteve);
+            break;
+
+        case 3:
+            SearchStudent(student, nrStudenteve);
+            break;
+
+        case 4:
+            CalculateAverage(student, nrStudenteve);
+            break;
+
+        case 0:
+            cout << "Programi perfundoi." << endl;
+            break;
+
+        default:
+            cout << "Zgjedhje e pavlefshme!" << endl;
+        }
+
+    } while (zgjedhja != 0);
+
+    return 0;
+}
