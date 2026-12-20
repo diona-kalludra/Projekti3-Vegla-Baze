@@ -1,14 +1,9 @@
 #include <iostream>
 #include <string>
 #include <iomanip>
-using namespace std;
+#include "Student.h"
 
-struct Student {
-    int id;
-    string emri;
-    string mbiemri;
-    double nota1, nota2, nota3;
-};
+using namespace std;
 
 int SearchStudent(Student student[], int nrStudenteve) {
 
@@ -35,7 +30,6 @@ int SearchStudent(Student student[], int nrStudenteve) {
         cin >> kerkoID;
 
         for (int i = 0; i < nrStudenteve; i++) {
-
             if (student[i].id == kerkoID) {
 
                 cout << "\nSTUDENTI U GJET!" << endl;
@@ -63,7 +57,6 @@ int SearchStudent(Student student[], int nrStudenteve) {
         cin >> kerkoEmrin;
 
         for (int i = 0; i < nrStudenteve; i++) {
-
             if (student[i].emri == kerkoEmrin) {
 
                 cout << "\nID: " << student[i].id << endl;
@@ -74,7 +67,6 @@ int SearchStudent(Student student[], int nrStudenteve) {
                 nrRezultateve++;
             }
         }
-
         break;
 
     case 3:
@@ -82,7 +74,6 @@ int SearchStudent(Student student[], int nrStudenteve) {
         cin >> kerkoMbiemrin;
 
         for (int i = 0; i < nrStudenteve; i++) {
-
             if (student[i].mbiemri == kerkoMbiemrin) {
 
                 cout << "\nID: " << student[i].id << endl;
@@ -93,7 +84,6 @@ int SearchStudent(Student student[], int nrStudenteve) {
                 nrRezultateve++;
             }
         }
-
         break;
 
     case 4:
@@ -104,7 +94,6 @@ int SearchStudent(Student student[], int nrStudenteve) {
             cout << "Emri: " << student[i].emri << endl;
             cout << "Mbiemri: " << student[i].mbiemri << endl;
         }
-
         return -1;
 
     default:

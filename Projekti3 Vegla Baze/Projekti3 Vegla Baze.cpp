@@ -26,16 +26,23 @@ void addStudent(Student student[], int& nrStudenteve) {
 
     cout << "Shkruaj tri notat: ";
     cin >> student[nrStudenteve].nota1
-         >> student[nrStudenteve].nota2
-         >> student[nrStudenteve].nota3;
+        >> student[nrStudenteve].nota2
+        >> student[nrStudenteve].nota3;
 
     nrStudenteve++;
+
     cout << "Studenti u shtua me sukses!" << endl;
 }
 
 void displayStudent(Student student[], int nrStudenteve) {
 
+    if (nrStudenteve == 0) {
+        cout << "Nuk ka studente te regjistruar!" << endl;
+        return;
+    }
+
     for (int i = 0; i < nrStudenteve; i++) {
+
         cout << "\n--- Te dhenat e studentit ---" << endl;
         cout << "ID: " << student[i].id << endl;
         cout << "Emri: " << student[i].emri << endl;
@@ -53,13 +60,15 @@ int main() {
     int zgjedhja;
 
     do {
-        cout << "\n1. Shto student" << endl;
+
+        cout << "\n===== MENAXHIMI I STUDENTEVE =====" << endl;
+        cout << "1. Shto student" << endl;
         cout << "2. Shfaq studentet" << endl;
         cout << "3. Kerko studentin" << endl;
         cout << "4. Llogarit mesataren" << endl;
-        cout << "0. Dil" << endl;
+        cout << "0. Dil nga programi" << endl;
 
-        cout << "Zgjedhni opsionin: ";
+        cout << "\nZgjedhni opsionin: ";
         cin >> zgjedhja;
 
         switch (zgjedhja) {

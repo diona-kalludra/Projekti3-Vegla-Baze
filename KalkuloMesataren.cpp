@@ -1,14 +1,8 @@
 #include <iostream>
 #include <iomanip>
-#include <string>
-using namespace std;
+#include "Student.h"
 
-struct Student {
-    int id;
-    string emri;
-    string mbiemri;
-    double nota1, nota2, nota3;
-};
+using namespace std;
 
 double CalculateAverage(Student student[], int nrStudenteve) {
 
